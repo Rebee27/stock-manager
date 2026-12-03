@@ -61,7 +61,7 @@ def init_db():
             total_price REAL NOT NULL,
             created_by INTEGER,
             date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (product_id) REFERENCES products(id),
+            FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL,
             FOREIGN KEY (created_by) REFERENCES users(id)
         )
     ''')
@@ -303,8 +303,16 @@ def update_product(id):
 @role_required('manager')
 def delete_product(id):
     conn = get_db_connection()
-    conn.execute('DELETE FROM products WHERE id = ?', (id,))
-    conn.commit()
+    try:
+        cur = conn.execute('DELETE FROM products WHERE id = ?', (id,))
+        conn.commit()
+        if cur.rowcount == 0:
+            conn.close()
+            return "Produsul nu există!", 404
+    except sqlite3.IntegrityError:
+        conn.rollback()
+        conn.close()
+        return "Nu poți șterge acest produs deoarece are comenzi asociate în istoric.", 400
     conn.close()
     return redirect('/')
 
