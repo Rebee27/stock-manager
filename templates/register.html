@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Register new user</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f7f6; font-family: sans-serif;">
+    <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 300px; text-align: center;">
+        <h2>Register new user</h2>
+
+        {% if error %}
+            <p style="color: #dc3545; font-size: 14px; margin-top: 10px;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="/register" style="margin-top: 20px;">
+            <div style="margin-bottom: 15px; text-align: left;">
+                <input type="text" name="username" required minlength="3" style="width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;" placeholder="Enter username">
+                <input type="password" name="password" required minlength="6" style="width: 100%; padding: 8px; margin-top: 8px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;" placeholder="Enter password">
+                <input type="password" name="confirm_password" required minlength="6" style="width: 100%; padding: 8px; margin-top: 8px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box;" placeholder="Confirm password">
+            </div>
+            <button type="submit" style="width: 100%; background: #007bff; color: white; border: none; padding: 10px; border-radius: 4px; font-weight: bold; cursor: pointer;">Register</button>
+            <p style="margin-top: 15px; font-size: 14px;">Ai deja cont? <a href="/login">Autentifică-te</a></p>
+        </form>
+    </div>
+</body>
+</html>
