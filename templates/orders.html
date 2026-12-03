@@ -16,11 +16,12 @@
 
         <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
             <tr style="background: #f2f2f2;">
-                <th>ID Comandă</th>
-                <th>Produs</th>
-                <th>Cantitate comandată</th>
-                <th>Preț Total</th>
-                <th>Data</th>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Ordered Quantity</th>
+                <th>Total Price</th>
+                <th>Date</th>
+                <th>Ordered By</th>
             </tr>
             {% for order in orders %}
             <tr>
@@ -29,6 +30,7 @@
                 <td>{{ order.quantity }}</td>
                 <td>{{ order.total_price }} RON</td>
                 <td>{{ order.date }}</td>
+                <td>{{ order.ordered_by }}</td>
             </tr>
             {% else %}
             <tr>
